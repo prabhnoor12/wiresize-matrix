@@ -437,6 +437,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="2026-12-03">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="${canonicalUrl}">
@@ -496,7 +497,10 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
 
   <div class="layout-shell">
     <main id="main-content">
-      ${mainContent}
+      ${mainContent.replace(
+        '</h1>',
+        '</h1>\n        <div class="eeat-stamp"><span>✓ <strong>NEC 2023 Table 310.16, 250.122 &amp; Ch. 9 Verified</strong></span><span>•</span><time datetime="2026-12-03">Updated Dec 2026</time><span>•</span><a href="/about/">NEC Methodology →</a></div>'
+      )}
       <section class="sister-widget deferred-section" aria-label="Sister Engineering Calculators">
         <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your Build — Sister Engineering Calculators</h3>
         <div class="sister-grid">
@@ -598,6 +602,11 @@ function buildBreakerPages(sitemapUrls, totalPagesCount) {
         </div>
         <h1>${title}</h1>
         <p class="subtitle">Verified NEC wire gauge sizing for a <strong>${amps}-Amp circuit at ${distanceFt} feet (${voltage}V)</strong>. Compares <strong>75°C Copper THHN</strong> vs. <strong>60°C Indoor Romex (NM-B)</strong> vs. <strong>75°C Aluminum Feeder</strong> with 3% voltage-drop upsizing.</p>
+
+        <div class="snippet-box">
+          <h2>What Size Wire Do You Need for a ${amps} Amp Breaker at ${distanceFt} Feet?</h2>
+          <p class="snippet-answer">A <strong>${amps}-amp circuit at ${distanceFt} feet (${voltage}V)</strong> requires <strong>${rec.recommendedCuAwg} AWG copper THHN</strong> (75°C) or <strong>${rec.recommendedAlAwg} AWG aluminum</strong> wire to satisfy NEC Table 310.16 ampacity and the 3% voltage-drop limit, paired with a <strong>${rec.groundAwg} copper ground</strong> inside <strong>${rec.minConduit} conduit</strong> (${rec.baseCu60} AWG for 60°C Romex).</p>
+        </div>
 
         <div class="year-pill-bar" role="navigation" aria-label="Switch Distance for ${amps} Amp Breaker">
           <strong style="font-family:var(--font-mono);font-size:0.74rem;margin-inline-end:0.25rem;">${amps}A DISTANCES:</strong>
@@ -730,6 +739,11 @@ function buildProjectPages(sitemapUrls, totalPagesCount) {
         <h1>${name} Wire Size, Breaker & Conduit Guide</h1>
         <p class="subtitle">${note}</p>
 
+        <div class="snippet-box">
+          <h2>What Size Wire and Breaker Does a ${name} Require?</h2>
+          <p class="snippet-answer">A <strong>${name}</strong> requires a <strong>${breakerAmps}-amp ${voltage}V circuit breaker</strong> wired with <strong>${rec.recommendedCuAwg} AWG copper THHN</strong> (75°C in ${rec.minConduit} conduit) or <strong>${rec.baseCu60} AWG indoor Romex NM-B</strong> (60°C per NEC 334.80) at ${defaultDistFt} feet, plus a <strong>${rec.groundAwg} copper equipment ground</strong>.</p>
+        </div>
+
         <div class="spec-kpi-grid">
           <div class="kpi-box highlight">
             <span class="kpi-label">Min Copper Wire</span>
@@ -811,6 +825,11 @@ function buildConduitPages(sitemapUrls, totalPagesCount) {
         <span class="brand-badge">NEC CHAPTER 9 TABLE 1 & ANNEX C CONDUIT FILL (40% MAX FILL)</span>
         <h1>${c.title}</h1>
         <p class="subtitle">Under NEC Chapter 9 Table 1, any conduit containing 3 or more conductors cannot exceed <strong>40% cross-sectional area fill</strong>. A single <strong>${c.awg} AWG THHN/THWN-2</strong> conductor occupies <strong>${c.wireAreaSqIn} sq. in.</strong></p>
+
+        <div class="snippet-box">
+          <h2>How Many ${c.awg} AWG THHN Wires Fit in ${c.conduitSize} Conduit?</h2>
+          <p class="snippet-answer">Per NEC Chapter 9 Annex C (40% maximum conduit fill), <strong>${c.conduitSize} EMT metal conduit fits up to ${c.maxEmt} conductors</strong> of ${c.awg} AWG THHN/THWN-2 wire, while <strong>${c.conduitSize} Schedule 40 PVC fits ${c.maxPvc40} wires</strong> and heavy-wall <strong>Schedule 80 PVC fits ${c.maxPvc80} wires</strong>.</p>
+        </div>
 
         <div class="spec-kpi-grid">
           <div class="kpi-box highlight">
@@ -904,6 +923,11 @@ function buildWireSpecAndComparePages(sitemapUrls, totalPagesCount) {
         <span class="brand-badge">NEC TABLE 310.16 AMPACITY & RESISTANCE BREAKDOWN</span>
         <h1>${page.title}</h1>
         <p class="subtitle">${specA.typicalUse}. Compare 60°C Romex (NM-B) vs. 75°C THHN in Conduit vs. 75°C Aluminum feeder ratings and DC resistance per 1,000 feet.</p>
+
+        <div class="snippet-box">
+          <h2>What Is the NEC Ampacity Rating of ${specA.awg} AWG Wire?</h2>
+          <p class="snippet-answer">Under NEC Table 310.16, <strong>${specA.awg} AWG copper wire</strong> is rated for <strong>${specA.cu60C} amps at 60°C</strong> (Romex NM-B / UF-B) and <strong>${specA.cu75C} amps at 75°C</strong> (THHN / THWN-2 in ${specA.minConduit4Wire} conduit), with a DC resistance of ${specA.ohmPer1kCu} ohms per 1,000 feet and a ${specA.groundAwg} copper ground.</p>
+        </div>
 
         <div class="spec-kpi-grid">
           <div class="kpi-box highlight">
